@@ -1,0 +1,36 @@
+[package]
+name = "jwt-peek"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "MIT OR Apache-2.0"
+description = "Decode and inspect JWT/JWS tokens offline without trusting them: pretty header and claims, human times, security lint, optional HMAC/RSA/ECDSA/EdDSA verification with a local key or JWKS"
+repository = "https://github.com/thanhan92f1/jwt-peek"
+readme = "README.md"
+keywords = ["jwt", "jws", "jwks", "security", "cli"]
+categories = ["command-line-utilities", "authentication", "cryptography"]
+exclude = [".github/"]
+
+[dependencies]
+base64 = "0.22"
+clap = { version = "4.5", features = ["derive"] }
+ed25519-dalek = { version = "2.1", features = ["pkcs8", "pem"] }
+hmac = "0.12"
+p256 = { version = "0.13", features = ["ecdsa", "pem"] }
+p384 = { version = "0.13", features = ["ecdsa", "pem"] }
+rsa = { version = "0.9", features = ["sha2", "pem"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+
+[dev-dependencies]
+ed25519-dalek = { version = "2.1", features = ["rand_core"] }
+p256 = { version = "0.13", features = ["ecdsa", "pem"] }
+rand = "0.8"
+
+[profile.dev.package.num-bigint-dig]
+opt-level = 3
+
+[profile.release]
+strip = true
+lto = "thin"
